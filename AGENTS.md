@@ -63,3 +63,25 @@
 
 - 模板默认预装核心组件库 `shadcn/ui`，位于`src/components/ui/`目录下
 - Next.js 项目**必须默认**采用 shadcn/ui 组件、风格和规范，**除非用户指定用其他的组件和规范。**
+
+## 分子成键演示台（本项目实现说明）
+
+### 应用结构
+
+- `src/app/page.tsx`：服务端页面，仅渲染 `<Workbench />`。
+- `src/components/Workbench.tsx`：客户端总控。持有分子选择、成键进度、播放状态、显示选项、自定义分子（localStorage）等全部状态，并驱动 `requestAnimationFrame` 进度循环与键盘快捷键（空格播放/暂停、← → 微调进度）。
+- `src/components/MoleculeCanvas.tsx`：`three.js` 场景的 React 包装，只负责把 props 同步到 `MoleculeScene`。
+- `src/components/MoleculeLibrary.tsx` / `InspectorPanel.tsx` / `FormationBar.tsx` / `EnergyCurve.tsx` / `ImportDialog.tsx`：左侧分子库、右侧信息与键型图例、底部成键时间轴、能量曲线、JSON 导入弹窗。
+- `src/lib/molecules.ts`：分子素材数据模型与 14 个内置分子（单质 / 化合物）。苯与 1,3-丁二烯的坐标由几何函数程序化生成。
+- `src/lib/elements.ts`：元素颜色、显示半径、原子序数。
+- `src/lib/formation.ts`：成键阶段划分（`buildStages`）、阶段时间线（`getTimeline`）、进度到核间距的映射（`distanceFactor`）。**场景动画与 UI 时间轴共用此文件**，改阶段边界只需改这里。
+- `src/lib/scene.ts`：`three.js` 渲染引擎（OrbitControls + CSS2DRenderer 标签）。原子 = 实心球 + 菲涅尔辉光；σ 键 = 圆柱；定域 π = 上下双瓣椭球；离域 π = 环状体系用圆环面、链状体系用沿骨架的 Tube。
+- `src/lib/importMol.ts`：分子 JSON 校验与标准化（含示例数据 `IMPORT_SAMPLE`）。
+
+### 关键约定
+
+- 分子坐标单位为「Å 量级」，场景会在 `setMolecule` 时自动去质心并自适应相机距离。
+- 进度 `progress ∈ [0,1]` 是唯一的成键动画状态：0 = 原子分离，1 = 成键完成。场景侧 `setProgress` 是纯函数式的（只改 transform / opacity），不要在其中创建或销毁对象。
+- 键型聚焦通过共享材质的 opacity 与原子辉光强度实现（`applyFocus`），不隐藏对象。
+- 新增分子只需往 `MOLECULES` 追加数据；`pi` 表示定域 π 键数量，`piNormals` 指定 π 电子云所在平面的法向（缺省时按分子平面自动推算），`delocalized` 描述离域 π 体系。
+- 颜色统一走 `globals.css` 的 `@theme` 变量（`--color-sigma` / `--color-pilocal` / `--color-pideloc` 等）与 `scene.ts` 的 `BOND_COLORS`，两者需保持一致。

@@ -1,7 +1,25 @@
+@import url('https://fonts.googleapis.cn/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap');
 @import 'tailwindcss';
 @import 'tw-animate-css';
 
 @custom-variant dark (&:is(.dark *));
+
+@theme {
+  --color-ink: #080b0c;
+  --color-ink-2: #0b1113;
+  --color-panel: #0e1518;
+  --color-line: #1e2c31;
+  --color-line-2: #162326;
+  --color-fg: #d8e2e4;
+  --color-dim: #7c8e92;
+  --color-sigma: #f2b34b;
+  --color-pilocal: #e2618f;
+  --color-pideloc: #8e7bff;
+  --color-energy: #5fd3c0;
+  --font-display: 'Noto Serif SC', 'Songti SC', ui-serif, serif;
+  --font-body: 'Noto Sans SC', 'PingFang SC', system-ui, sans-serif;
+  --font-code: 'JetBrains Mono', ui-monospace, monospace;
+}
 
 @theme inline {
   --color-background: var(--background);
@@ -134,4 +152,70 @@
 
 body {
   @apply font-sans;
+}
+
+html,
+body {
+  background-color: var(--color-ink);
+  color: var(--color-fg);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 三维画布中的元素标注 */
+.mol-label {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+  font-family: var(--font-code);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: #cfdadd;
+  text-shadow:
+    0 0 10px #000,
+    0 1px 3px #000;
+  user-select: none;
+  pointer-events: none;
+  transform: translateY(-2px);
+}
+
+.mol-label i {
+  font-style: normal;
+  font-size: 9px;
+  color: var(--color-sigma);
+}
+
+.thin-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #1e2c31 transparent;
+}
+
+.thin-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: #1e2c31;
+  border-radius: 3px;
+}
+
+.thin-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.fade-in {
+  animation: fade-in 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
