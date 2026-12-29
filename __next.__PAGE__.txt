@@ -1,0 +1,6 @@
+1:"$Sreact.fragment"
+2:I[46358,["/chemistry-/_next/static/chunks/e32b487e83d227c8.js"],"default"]
+3:I[8950,["/chemistry-/_next/static/chunks/ccbe5d169a213aca.js"],"OutletBoundary"]
+4:"$Sreact.suspense"
+0:{"buildId":"NLFAyD2hunWNzcEzPobHk","rsc":["$","$1","c",{"children":[["$","$L2",null,{}],[["$","script","script-0",{"src":"/chemistry-/_next/static/chunks/e32b487e83d227c8.js","async":true}]],["$","$L3",null,{"children":["$","$4",null,{"name":"Next.MetadataOutlet","children":"$@5"}]}]]}],"loading":null,"isPartial":false}
+5:null

@@ -1,0 +1,2 @@
+:HL["/chemistry-/_next/static/chunks/90e1d086f3d1359d.css","style"]
+0:{"buildId":"NLFAyD2hunWNzcEzPobHk","tree":{"name":"","paramType":null,"paramKey":"","hasRuntimePrefetch":false,"slots":{"children":{"name":"__PAGE__","paramType":null,"paramKey":"__PAGE__","hasRuntimePrefetch":false,"slots":null,"isRootLayout":false}},"isRootLayout":true},"staleTime":300}
