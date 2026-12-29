@@ -26,6 +26,19 @@ pnpm build      # 构建生产版本
 pnpm start      # 启动生产服务
 ```
 
+## 在线访问（GitHub Pages）
+
+**https://lploong.github.io/chemistry-/
+
+重新发布：
+
+```bash
+pnpm deploy:pages   # 静态导出 → 推送到 gh-pages 分支
+```
+
+- 静态导出由环境变量 `GITHUB_PAGES=1` 触发（见 `next.config.ts`）：启用 `output: 'export'`、`basePath: '/chemistry-'` 与 `trailingSlash`；本地开发与沙箱预览不受影响。
+- Pages 的发布源为 `gh-pages` 分支根目录，站点包含 `.nojekyll`，`_next/` 资源可正常访问。
+
 ## 项目结构
 
 ```
